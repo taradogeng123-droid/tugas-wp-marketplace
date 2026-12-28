@@ -1,0 +1,100 @@
+<%- include('../partials/head', { title }) %>
+<%- include('../partials/navbar', { activePage: 'register' }) %>
+<%- include('../partials/alerts') %>
+
+<main class="flex-1 flex items-center justify-center px-4 py-12 sm:py-16">
+  <div class="w-full max-w-lg bg-white rounded-3xl border border-slate-200/80 shadow-xl shadow-slate-200/50 p-8 sm:p-10">
+    <div class="mb-8 text-center">
+      <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center mx-auto mb-4">
+        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M18 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0ZM3 19.235v-.11a6.375 6.375 0 0 1 12.75 0v.109A12.318 12.318 0 0 1 9.374 21c-2.331 0-4.512-.645-6.374-1.766Z" />
+        </svg>
+      </div>
+      <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Buat Akun Baru</h1>
+      <p class="text-sm text-slate-500 mt-1.5">
+        Sudah punya akun?
+        <a href="/login" class="font-semibold text-brand-600 hover:text-brand-700">Masuk di sini</a>
+      </p>
+    </div>
+
+    <% if (error) { %>
+      <div class="mb-6 flex items-center gap-2.5 rounded-xl bg-rose-50 border border-rose-200 px-4 py-3 text-sm text-rose-700 font-medium">
+        <svg class="w-5 h-5 shrink-0 text-rose-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" />
+        </svg>
+        <span><%= error %></span>
+      </div>
+    <% } %>
+
+    <form action="/register" method="POST" class="space-y-4">
+      <div>
+        <label for="name" class="block text-sm font-semibold text-slate-700 mb-1.5">Nama Lengkap</label>
+        <input
+          id="name"
+          name="name"
+          type="text"
+          required
+          value="<%= name %>"
+          placeholder="Contoh: Siti Rahmawati"
+          class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/10 transition"
+        />
+      </div>
+
+      <div>
+        <label for="email" class="block text-sm font-semibold text-slate-700 mb-1.5">Alamat Email</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          required
+          autocomplete="email"
+          value="<%= email %>"
+          placeholder="nama@email.com"
+          class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/10 transition"
+        />
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label for="password" class="block text-sm font-semibold text-slate-700 mb-1.5">Password</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            required
+            minlength="6"
+            autocomplete="new-password"
+            placeholder="Min. 6 karakter"
+            class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/10 transition"
+          />
+        </div>
+        <div>
+          <label for="confirm_password" class="block text-sm font-semibold text-slate-700 mb-1.5">Konfirmasi Password</label>
+          <input
+            id="confirm_password"
+            name="confirm_password"
+            type="password"
+            required
+            minlength="6"
+            autocomplete="new-password"
+            placeholder="Ulangi password"
+            class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/10 transition"
+          />
+        </div>
+      </div>
+
+      <p class="text-xs text-slate-400 pt-1">
+        Akun baru otomatis terdaftar sebagai pelanggan (role <span class="font-semibold text-slate-600">user</span>).
+      </p>
+
+      <button
+        type="submit"
+        class="w-full mt-2 rounded-xl bg-slate-900 hover:bg-brand-600 text-white font-semibold text-sm py-3 px-4 transition shadow-sm focus:outline-none focus:ring-4 focus:ring-brand-500/20"
+      >
+        Daftar Akun Sekarang
+      </button>
+    </form>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

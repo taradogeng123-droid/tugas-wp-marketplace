@@ -1,0 +1,19 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/navbar', { activePage: '' }) %>
+
+<main class="flex-1 flex items-center justify-center px-4 py-20">
+  <div class="max-w-md w-full text-center">
+    <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-slate-900 text-white text-xl font-extrabold mb-6 shadow-md">
+      <%= status %>
+    </div>
+    <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight mb-2">
+      <%= status === 404 ? 'Halaman Tidak Ditemukan' : 'Terjadi Kesalahan' %>
+    </h1>
+    <p class="text-sm text-slate-500 mb-8 leading-relaxed"><%= message %></p>
+    <a href="<%= currentUser && currentUser.role === 'admin' ? '/admin' : '/' %>" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 text-white text-sm font-semibold hover:bg-brand-700 transition shadow-sm">
+      Kembali ke Beranda
+    </a>
+  </div>
+</main>
+
+<%- include('partials/footer') %>
